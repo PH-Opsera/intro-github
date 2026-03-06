@@ -13,9 +13,8 @@ on:
 
 # Reference: https://docs.github.com/en/actions/security-guides/automatic-token-authentication
 permissions:
-  # Need `contents: read` to checkout the repository.
-  # Need `contents: write` to update the step metadata.
-  contents: write
+  # Default to read-only and elevate only where needed.
+  contents: read
 
 jobs:
   # Get the current step to only run the main job when the learner is on the same step.
@@ -34,6 +33,9 @@ jobs:
   on_merge_your_pull_request:
     name: On merge your pull request
     needs: get_current_step
+    permissions:
+      # This job updates repository content via action-update-step.
+      contents: write
 
     # We will only run this action when:
     # 1. This repository isn't the template repository.
